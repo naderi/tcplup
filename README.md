@@ -4,7 +4,7 @@
 
 An updater for [Total Commander](https://www.ghisler.com) plugins. It reads the list of your plugins, looks for newer versions on [totalcmd.net](https://totalcmd.net), [ghisler.com](https://www.ghisler.com/plugins.htm) or GitHub, and downloads and installs them – one click for all of them.
 
-![TCplup listing the plugins of a Total Commander installation, with four updates available](docs/screenshot.png)
+![TCplup listing the plugins of a Total Commander installation, with the options panel rolled out](docs/screenshot.png)
 
 ## Download
 
@@ -37,21 +37,22 @@ An updater for [Total Commander](https://www.ghisler.com) plugins. It reads the 
 | Element | What it does |
 |---|---|
 | **Plugins** list | Each row shows the date of the plugin's newest file in the column **Last update**. The switch above the list shows the plugins **Grouped** by type – **Lister**, **Content**, **Packer** and **File system** plugins – or as one list sorted **A–Z**. Plugins with an update come first in both views. In the grouped view, click a group header (or press Left/Right or Space on it) to collapse or expand it; the header shows the number of plugins and of updates. **Orange** = update available (ticked by default), **green** = up to date, **grey** = unknown or no source found. Click the box (or press Space) to tick or untick a plugin. Select several plugins with Ctrl and Shift. |
-| Checkbox above the list | Ticks and unticks many plugins at once. Each click moves on: **select the updates**, then **select all**, then **clear the selection**; the box shows what is ticked right now (empty, a dash for some, a check mark for all) and the text next to it says what the next click does. It acts on the plugins that are shown, so with a filter switched off only on those. |
+| Checkbox above the list | Ticks and unticks many plugins at once. Each click moves on: **select the updates**, then **select all**, then **clear the selection**; the box shows what is ticked right now (empty, a dash for some, a check mark for all) and the text next to it says what the next click does. It acts on the plugins that are shown, so with a search or a switched-off filter only on those. |
+| **Search** (above the list) | Filters the list while you type, by name, file name, type or source; several words must all match. Collapsed groups are shown open while you search. `Ctrl+F` jumps to the field, `Esc` empties it. |
 | **Filters** (next to the switch) | Check boxes *Updates*, *Up to date* and *Unknown* and the menu **User defined**: *Check/Uncheck all* switches every entry of the menu on or off at once, *Ignored*, *Skipped* and *Marked as updated* are your own actions (see below), and *GitHub repository* and *totalcmd.net page* show or hide plugins by the source they get their updates from – handy to review which plugins depend on GitHub. All are on by default; untick one to hide those plugins. Your choice is remembered across restarts. In the list, plugins with an action of yours carry a colored note: *ignored*, *skipped*, *marked as updated*. |
-| **Check** | Reads the plugins from disk again (so plugins updated outside of TCplup are noticed) and looks for updates for all of them. |
-| **Update (n)** | Installs the ticked plugins (with *Download only* switched on, the button reads **Download (n)** and only saves the archives). During the update, *Quit* becomes **Cancel**. |
-| **Options** (heading) | Click the heading to hide or show the option block; the window shrinks or grows by its height, and TCplup remembers the state. The options are spread over three tabs, which TCplup also remembers: **General** (*Plugin list*, *Check for updates on start*, *Appearance*, *Interface language*), **Updates** (*Update mode*, *GitHub token*, *Force update*, *Download only*) and **Files** (*Download folder*, *Keep downloaded archives*, *Copy only the files matching this Total Commander*, *Update only files that already exist*, *Delete unused 32/64-bit files*). |
+| **Check** | Reads the plugins from disk again (so plugins updated outside of TCplup are noticed) and looks for updates for all of them. While something runs, the button reads **Cancel**. |
+| **Update (n)** | Installs the ticked plugins. Only those that the search and the filters show count; hidden ones keep their tick and are left alone. |
+| **Download (n)** | Saves the archives of the ticked (and shown) plugins in the download folder and leaves the installed plugins untouched. |
+| **Options** (bottom left) | Rolls out the settings panel to the right of the list, or hides it; the window grows or shrinks by its width, and TCplup remembers the state. The settings are grouped into **Total Commander** (`wincmd.ini`, *Plugin list*), **Updates** (*Update mode*, *Check for updates on start*, *Force update*, *GitHub token*), **Files** (*Download folder*, *Keep downloaded archives*, *Copy only the files matching this Total Commander*, *Update only files that already exist*, *Delete unused 32/64-bit files*) and **General** (*Appearance*, *Interface language*). |
 | **Plugin list** | Installed plugins or all plugins in the plugin folder. |
 | **Update mode** | Automatic (totalcmd.net, then ghisler.com), only totalcmd.net or only ghisler.com. |
 | **Check for updates on start** | Looks for updates when TCplup starts (it never installs on its own). |
 | **Keep downloaded archives** | Keeps the downloaded archives in the download folder. |
-| **Download only (do not install)** | Saves the archives in the download folder and leaves the installed plugins untouched. |
 | **Force update (reinstall even if up to date)** | Offers every plugin that has a download as an update (ticked), so the current version is installed again. |
 | **Copy only the files matching this Total Commander (32 / 64 bit)** | Of a 32/64-bit pair (`x.wfx` and `x.wfx64`) an installation or update copies only the file your Total Commander loads. |
 | **Update only files that already exist** | An update replaces only the files that are in the plugin folder; files you deleted (other languages, help, license, `pluginst.inf` …) are not copied again. |
 | **Delete unused 32/64-bit files** | *Clean up* moves the file of a 32/64-bit pair that your Total Commander never loads to the recycle bin, in all plugin folders (after asking). |
-| **Appearance** | *Light*, *Dark* or *Follow TC* (the dark mode setting of Total Commander; when that follows Windows, Windows decides). |
+| **Appearance** | Four icons: **Follow Windows**, **Light**, **Dark** and **Follow TC** (the dark mode setting of Total Commander; when that follows Windows, Windows decides). |
 | **Download folder** | Where kept and downloaded archives go. Default: the folder `downloads` next to TCplup; choose another one with *Change…*. |
 | **GitHub token** | Optional personal access token for the GitHub API (no permissions needed). With it GitHub allows 5,000 instead of 60 requests per hour – useful with many GitHub sources. The line shows the state: *No token*, *Active* with the requests left this hour, or *Rejected by GitHub* (enter a new token). A token that GitHub rejects is not used any more, and TCplup goes on without it as before. The token is stored encrypted for your Windows account. Leave the field empty to remove it. |
 | **ⓘ** (bottom left) | About window with version, developer, website and program updates. |
@@ -62,7 +63,7 @@ TCplup remembers the position and size of its window. The program appears in Ger
 
 ## Silent update from the command line
 
-`TCplup.exe --autoupdate` runs without a window: it reads the plugin list, looks for new versions and installs every outdated plugin, using the options saved in `TCplup.json` (plugin list, update mode, download only, …), then quits. Ignored and skipped plugins are left alone, and *Force update* is not applied. Meant for scheduled tasks or scripts (Task Scheduler, Chocolatey/Scoop update scripts). The exit code is `0` when all went well, `1` when a plugin failed and `2` when no Total Commander configuration was found.
+`TCplup.exe --autoupdate` runs without a window: it reads the plugin list, looks for new versions and installs every outdated plugin, using the options saved in `TCplup.json` (plugin list, update mode, …; `"downloadOnly": true` in that file makes it download without installing), then quits. Ignored and skipped plugins are left alone, and *Force update* is not applied. Meant for scheduled tasks or scripts (Task Scheduler, Chocolatey/Scoop update scripts). The exit code is `0` when all went well, `1` when a plugin failed and `2` when no Total Commander configuration was found.
 
 ## Good to know
 
@@ -80,7 +81,7 @@ TCplup updates itself from its GitHub releases: once a day (switch it off in the
 
 ## Languages
 
-TCplup speaks English, German, Spanish, French, Russian, Ukrainian, Chinese (Simplified), Hindi, Portuguese, Danish and Persian. It follows the Windows display language; to pick another one, use the *Options* section (*Interface language*) or set `"language"` in `TCplup.json` (for example `Persian` or `fa`; `auto` follows Windows, `tc` follows Total Commander's own language – also the entry *Like Total Commander*).
+TCplup speaks English, German, Spanish, French, Russian, Ukrainian, Chinese (Simplified), Hindi, Portuguese, Danish and Persian. It follows the Windows display language; to pick another one, use *Options* → *Interface language* or set `"language"` in `TCplup.json` (for example `Persian` or `fa`; `auto` follows Windows, `tc` follows Total Commander's own language – also the entry *Like Total Commander*).
 
 The texts are built into `TCplup.exe`; a plain `.lng` file in a `Languages` folder next to it overrides them or adds a language. The template `Template.lng` for a new language is attached to every release.
 
