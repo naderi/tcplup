@@ -48,7 +48,7 @@ Ein Updater für Plugins des [Total Commanders](https://www.ghisler.com). Er lie
 | **Update-Modus** | Automatisch (totalcmd.net, dann ghisler.com), nur totalcmd.net oder nur ghisler.com. |
 | **Beim Start nach Updates suchen** | Sucht beim Start von TCplup nach Updates (installiert aber nie von selbst). |
 | **Nicht öfter als** | *Bei jedem Start* (Standard) oder 1, 3, 6, 12, 24, 72 oder 168 Stunden: Die Suche beim Start entfällt, wenn die letzte Suche kürzer zurückliegt. Die Schaltfläche **Prüfen** fragt immer. |
-| **Heruntergeladene Archive behalten** | Behält die heruntergeladenen Archive im Download-Ordner, unter dem Namen, den der Server vergibt; steht die Version nicht darin, wird sie angehängt (aus `eReader.zip` wird `eReader_1.2.3.zip`). |
+| **Heruntergeladene Archive behalten** | Behält die heruntergeladenen Archive im Download-Ordner, unter dem Namen, den der Server vergibt; steht die Version nicht darin, wird sie angehängt (aus `eReader.zip` wird `eReader_1.2.3.zip`, aus `ereader123.7z` wird `ereader_1.2.3.7z`). |
 | **Update erzwingen (auch wenn aktuell)** | Bietet jedes Plugin mit Download als Update an (angehakt), sodass die aktuelle Version erneut installiert wird. |
 | **Nur Dateien der eigenen Bitness kopieren (32 / 64 Bit)** | Von einem 32-/64-Bit-Paar (`x.wfx` und `x.wfx64`) kopiert eine Installation oder ein Update nur die Datei, die dein Total Commander lädt. |
 | **Nur vorhandene Dateien aktualisieren** | Ein Update ersetzt nur Dateien, die im Plugin-Ordner vorhanden sind; Dateien, die du gelöscht hast (andere Sprachen, Hilfe, Lizenz, `pluginst.inf` …), werden nicht erneut kopiert. |
